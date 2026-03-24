@@ -1,0 +1,6 @@
+C:\Users\penaa\Documents\Deseó de Base De Datos\Program\obj\Debug\net10.0\Program.csproj.AssemblyReference.cache
+C:\Users\penaa\Documents\Deseó de Base De Datos\Program\obj\Debug\net10.0\Program.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\penaa\Documents\Deseó de Base De Datos\Program\obj\Debug\net10.0\Program.AssemblyInfoInputs.cache
+C:\Users\penaa\Documents\Deseó de Base De Datos\Program\obj\Debug\net10.0\Program.AssemblyInfo.cs
+C:\Users\penaa\Documents\Deseó de Base De Datos\Program\obj\Debug\net10.0\Program.csproj.CoreCompileInputs.cache
+C:\Users\penaa\Documents\Deseó de Base De Datos\Program\obj\Debug\net10.0\Program.sourcelink.json

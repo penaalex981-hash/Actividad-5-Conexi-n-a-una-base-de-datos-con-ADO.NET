@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:/Users/penaa/Documents/Deseó de Base De Datos/database/Consulta.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="1"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1909"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Clases" custom_title="0" dock_id="1" table="4,6:mainClases"/><dock_state state="000000ff00000000fd00000001000000020000020e00000215fc0100000001fb000000160064006f0063006b00420072006f007700730065003101000000000000020e0000011e00ffffff0000020e0000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Clases" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="54"/><column index="2" value="88"/><column index="3" value="79"/><column index="4" value="71"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">-- 1. Creación de Tablas
+CREATE TABLE Miembros (
+    cedula TEXT PRIMARY KEY,
+    nombre_completo TEXT NOT NULL,
+    telefono TEXT
+);
+
+CREATE TABLE Clases (
+    id_clase INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre_clase TEXT NOT NULL,
+    dia_semana TEXT NOT NULL,
+    horario TEXT NOT NULL
+);
+
+-- Tabla intermedia para resolver la relación Muchos a Muchos
+CREATE TABLE Inscripciones (
+    cedula_miembro TEXT,
+    id_clase INTEGER,
+    fecha_registro DATE DEFAULT CURRENT_DATE,
+    PRIMARY KEY (cedula_miembro, id_clase),
+    FOREIGN KEY (cedula_miembro) REFERENCES Miembros(cedula) ON DELETE CASCADE,
+    FOREIGN KEY (id_clase) REFERENCES Clases(id_clase) ON DELETE CASCADE
+);
+
+-- 2. Inserción de Datos (5 registros por tabla)
+
+INSERT INTO Miembros (cedula, nombre_completo, telefono) VALUES 
+('1-0001', 'Juan Pérez', '809-555-0101'),
+('1-0002', 'María García', '809-555-0102'),
+('1-0003', 'Carlos López', '809-555-0103'),
+('1-0004', 'Ana Martínez', '809-555-0104'),
+('1-0005', 'Luis Rodríguez', '809-555-0105');
+
+INSERT INTO Clases (nombre_clase, dia_semana, horario) VALUES 
+('Yoga', 'Lunes', '08:00 AM'),
+('Spinning', 'Martes', '06:00 PM'),
+('Zumba', 'Miércoles', '07:00 PM'),
+('Crossfit', 'Jueves', '06:00 AM'),
+('Pilates', 'Viernes', '05:00 PM');
+
+INSERT INTO Inscripciones (cedula_miembro, id_clase) VALUES 
+('1-0001', 1), -- Juan en Yoga
+('1-0001', 2), -- Juan en Spinning
+('1-0002', 1), -- María en Yoga
+('1-0003', 3), -- Carlos en Zumba
+('1-0004', 5); -- Ana en Pilates</sql><current_tab id="0"/></tab_sql></sqlb_project>
