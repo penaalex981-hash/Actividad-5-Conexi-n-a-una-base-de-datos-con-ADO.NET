@@ -2,20 +2,14 @@
 using System.Data.SQLite;
 
 namespace FitLife.Database
-{
-    public class DatabaseConfig
+
+    public class DatabaseConfig(string dbPath):Config
     {
-        private readonly string _connectionString;
+        private readonly _dbPath=dbPath;
 
-        public DatabaseConfig()
-        {
-            // Ruta al archivo que subiste
-            _connectionString = "Data Source=database/Consulta.db;Version=3;";
-        }
-
+        
         public SQLiteConnection GetConnection()
         {
             return new SQLiteConnection(_connectionString);
         }
     }
-}
