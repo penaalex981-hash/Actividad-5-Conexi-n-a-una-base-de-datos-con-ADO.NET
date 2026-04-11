@@ -1,4 +1,14 @@
 ﻿namespace FitLife.Models;
 
-// Define la estructura de datos que usa tu tabla 'Miembros'
-public record Miembro(string Cedula, string NombreCompleto, string Telefono);
+public class FitnessModel
+{
+
+    public int Id { get; set; } 
+    public string Nombre { get; set; } = string;
+    
+
+    public string Descripcion { get; set; } = string;
+    
+    public int Duracion { get; set;}
+
+}
